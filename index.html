@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VIP MAMA HOUSE | सस्ते आवास मध्यप्रदेश</title>
+  <!-- Tailwind CSS CDN + Inter Font + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      font-family: 'Inter', 'Manrope', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8fafc;
+    }
+    /* custom orange gradient for buttons */
+    .btn-primary {
+      background: linear-gradient(105deg, #ff7a00 0%, #ff9a3c 100%);
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(255, 122, 0, 0.4);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.15);
+    }
+    /* accordion custom */
+    .faq-question {
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    .faq-answer.open {
+      max-height: 280px;
+      transition: max-height 0.4s ease-in;
+    }
+    .mobile-sticky {
+      z-index: 40;
+    }
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(11,31,58,0.85) 0%, rgba(0,0,0,0.65) 100%);
+    }
+    /* smooth input focus */
+    input:focus {
+      outline: none;
+      ring: 2px solid #ff7a00;
+      border-color: #ff7a00;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white shadow-md border-b border-gray-100">
+    <div class="container mx-auto px-5 py-3 flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-home text-[#ff7a00] text-2xl"></i>
+        <span class="font-extrabold text-xl tracking-tight text-[#0b1f3a]">VIP MAMA <span class="text-[#ff7a00]">HOUSE</span></span>
+      </div>
+      <!-- Desktop Nav (hidden on mobile) -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="#projects" class="text-gray-700 font-medium hover:text-[#ff7a00] transition">Projects</a>
+        <a href="#pricing" class="text-gray-700 font-medium hover:text-[#ff7a00] transition">Pricing & EMI</a>
+        <a href="#testimonials" class="text-gray-700 font-medium hover:text-[#ff7a00] transition">Reviews</a>
+        <a href="#contact" class="text-gray-700 font-medium hover:text-[#ff7a00] transition">Contact</a>
+      </div>
+      <!-- Call Now Button (Desktop + Mobile) -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+919823083724" class="bg-[#ff7a00] hover:bg-[#e06d00] text-white font-semibold px-4 py-2 rounded-full text-sm shadow-md transition flex items-center gap-2"><i class="fas fa-phone-alt"></i> <span class="hidden sm:inline">Call Now</span><span class="sm:hidden">Call</span></a>
+        <!-- Hamburger menu for mobile (simple drawer using checkbox trick) -->
+        <label for="mobile-drawer" class="md:hidden cursor-pointer text-2xl text-[#0b1f3a]"><i class="fas fa-bars"></i></label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer (hidden checkbox overlay) -->
+  <input type="checkbox" id="mobile-drawer" class="hidden peer">
+  <div class="fixed inset-0 bg-black/50 z-50 backdrop-blur-sm transition-all duration-300 opacity-0 invisible peer-checked:opacity-100 peer-checked:visible md:hidden" onclick="document.getElementById('mobile-drawer').checked = false"></div>
+  <div class="fixed top-0 left-0 h-full w-64 bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 peer-checked:translate-x-0 md:hidden">
+    <div class="p-5 flex flex-col space-y-5 pt-16">
+      <label for="mobile-drawer" class="absolute top-4 right-4 text-2xl"><i class="fas fa-times"></i></label>
+      <a href="#projects" class="font-medium text-gray-800 py-2 border-b border-gray-100" onclick="document.getElementById('mobile-drawer').checked = false">Featured Projects</a>
+      <a href="#pricing" class="font-medium text-gray-800 py-2 border-b border-gray-100" onclick="document.getElementById('mobile-drawer').checked = false">Pricing & EMI</a>
+      <a href="#testimonials" class="font-medium text-gray-800 py-2 border-b border-gray-100" onclick="document.getElementById('mobile-drawer').checked = false">Testimonials</a>
+      <a href="#faq" class="font-medium text-gray-800 py-2 border-b border-gray-100" onclick="document.getElementById('mobile-drawer').checked = false">FAQs</a>
+      <a href="#footer" class="font-medium text-gray-800 py-2" onclick="document.getElementById('mobile-drawer').checked = false">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section with Integrated Lead Form -->
+    <section class="relative bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&auto=format'); background-size: cover;">
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="relative container mx-auto px-5 py-12 md:py-20 flex flex-col lg:flex-row items-center justify-between gap-10">
+        <!-- Left Content -->
+        <div class="text-white max-w-xl">
+          <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">मध्यप्रदेश के सभी 230 विधानसभा में <span class="text-[#ff7a00]">सस्ते आवास</span></h1>
+          <p class="text-xl md:text-2xl mt-4 font-semibold">अपना घर, अपना सपना - ₹200 प्रति दिन | ₹26 लाख से शुरुआत</p>
+          <div class="flex flex-wrap gap-4 mt-6">
+            <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full"><i class="fas fa-check-circle text-[#ff7a00]"></i><span>RERA Approved</span></div>
+            <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full"><i class="fas fa-hand-holding-heart"></i><span>Easy Home Loan</span></div>
+            <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full"><i class="fas fa-building"></i><span>Ready to Move</span></div>
+          </div>
+        </div>
+        <!-- Integrated Lead Form Card -->
+        <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md">
+          <h3 class="text-2xl font-bold text-[#0b1f3a]">✨ Free Consultation</h3>
+          <p class="text-gray-500 mb-4">हमसे जुड़ें और सपनों का घर पाएं</p>
+          <form id="leadForm" action="#" method="post">
+            <div class="mb-4">
+              <label class="block text-gray-700 font-medium mb-1"><i class="fas fa-user mr-2 text-[#ff7a00]"></i>Full Name</label>
+              <input type="text" required placeholder="Ramesh Sharma" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-[#ff7a00] transition">
+            </div>
+            <div class="mb-4">
+              <label class="block text-gray-700 font-medium mb-1"><i class="fas fa-phone-alt mr-2 text-[#ff7a00]"></i>Phone Number</label>
+              <input type="tel" required placeholder="+91 98765 43210" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-[#ff7a00] transition">
+            </div>
+            <button type="submit" class="btn-primary w-full text-white font-bold py-3 rounded-xl text-lg shadow-md">Get Free Consultation <i class="fas fa-arrow-right ml-2"></i></button>
+            <p class="text-xs text-gray-400 text-center mt-3">No spam. Our team will call within 24h</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Signals Bar -->
+    <section class="bg-white border-b border-gray-200 py-5">
+      <div class="container mx-auto px-5 flex flex-wrap justify-around items-center gap-6 text-center">
+        <div class="flex flex-col items-center"><i class="fas fa-certificate text-3xl text-[#ff7a00]"></i><span class="font-bold text-gray-800 mt-1">RERA Registered</span><span class="text-xs text-gray-500">P-2024-MP-123</span></div>
+        <div class="flex flex-col items-center"><i class="fas fa-smile-wink text-3xl text-[#ff7a00]"></i><span class="font-bold text-gray-800 mt-1">100+ Happy Families</span><span class="text-xs text-gray-500">Trusted homes</span></div>
+        <div class="flex flex-col items-center"><i class="fas fa-rupee-sign text-3xl text-[#ff7a00]"></i><span class="font-bold text-gray-800 mt-1">No Brokerage</span><span class="text-xs text-gray-500">Direct from builder</span></div>
+        <div class="flex flex-col items-center"><i class="fas fa-shield-alt text-3xl text-[#ff7a00]"></i><span class="font-bold text-gray-800 mt-1">Free Legal Check</span><span class="text-xs text-gray-500">Transparent docs</span></div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-16 bg-[#f8fafc]">
+      <div class="container mx-auto px-5">
+        <div class="text-center mb-12">
+          <span class="text-[#ff7a00] font-semibold tracking-wide">EXCLUSIVE LAUNCH</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-[#0b1f3a] mt-2">Featured Modern Duplex Projects</h2>
+          <p class="text-gray-600 mt-2">Premium affordable housing across MP</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&auto=format" alt="duplex" class="h-56 w-full object-cover">
+            <div class="p-5">
+              <div class="flex justify-between items-start"><h3 class="text-xl font-bold text-[#0b1f3a]">Mama's Emerald Greens</h3><span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">Ready to Move</span></div>
+              <p class="text-gray-500 mt-1"><i class="fas fa-map-marker-alt text-[#ff7a00] mr-1"></i> Bhopal, Near Airport</p>
+              <div class="mt-3 flex items-baseline gap-2"><span class="text-2xl font-black text-[#ff7a00]">₹26L*</span><span class="text-gray-400 line-through">₹35L</span><span class="text-xs bg-orange-50 px-2 py-0.5 rounded-full">Limited period</span></div>
+              <div class="flex gap-3 mt-4"><button class="bg-[#ff7a00] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#e06d00] w-full transition">Book Site Visit</button></div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&auto=format" alt="luxury home" class="h-56 w-full object-cover">
+            <div class="p-5">
+              <div class="flex justify-between items-start"><h3 class="text-xl font-bold text-[#0b1f3a]">VIP Nagar, Indore</h3><span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">Possession Dec'25</span></div>
+              <p class="text-gray-500 mt-1"><i class="fas fa-map-marker-alt text-[#ff7a00] mr-1"></i> Indore - Super Corridor</p>
+              <div class="mt-3 flex items-baseline gap-2"><span class="text-2xl font-black text-[#ff7a00]">₹29L*</span><span class="text-gray-400">EMI ₹19k/mo</span></div>
+              <div class="flex gap-3 mt-4"><button class="bg-[#ff7a00] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#e06d00] w-full transition">Enquire Now</button></div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&auto=format" alt="duplex house" class="h-56 w-full object-cover">
+            <div class="p-5">
+              <div class="flex justify-between items-start"><h3 class="text-xl font-bold text-[#0b1f3a]">Jabalpur Heights</h3><span class="bg-amber-100 text-amber-700 text-xs px-3 py-1 rounded-full">New Launch</span></div>
+              <p class="text-gray-500 mt-1"><i class="fas fa-map-marker-alt text-[#ff7a00] mr-1"></i> Jabalpur, Gwarighat</p>
+              <div class="mt-3 flex items-baseline gap-2"><span class="text-2xl font-black text-[#ff7a00]">₹27L*</span><span class="text-gray-500 text-sm"> + GST</span></div>
+              <div class="flex gap-3 mt-4"><button class="bg-[#ff7a00] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#e06d00] w-full transition">Download Brochure</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-10"><button class="border-2 border-[#ff7a00] text-[#ff7a00] hover:bg-[#ff7a00] hover:text-white transition px-8 py-3 rounded-full font-bold">View All Projects <i class="fas fa-arrow-right ml-1"></i></button></div>
+      </div>
+    </section>
+
+    <!-- Pricing & EMI Section + Mama's Trust Plan -->
+    <section id="pricing" class="py-16 bg-white">
+      <div class="container mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto"><span class="bg-orange-100 text-[#ff7a00] rounded-full px-4 py-1 text-sm font-semibold">💰 EMI Freedom Plan</span><h2 class="text-3xl font-black text-[#0b1f3a] mt-3">Mama's Trust Plan: ₹200/दिन</h2><p class="text-gray-600 mt-2">सिर्फ 200 रुपये प्रति दिन से अपना नया घर बनाएं - Flexible EMI options available for middle class families.</p></div>
+        <div class="grid md:grid-cols-2 gap-12 mt-12 items-center">
+          <div class="bg-[#0b1f3a] rounded-2xl p-8 text-white shadow-xl">
+            <i class="fas fa-chart-line text-4xl text-[#ff7a00] mb-3"></i>
+            <h3 class="text-2xl font-bold">EMI Calculator Visual</h3>
+            <p class="mt-2 text-gray-300">Loan Amount: ₹25 Lakh | Tenure: 20 Years | Interest: 8.5%</p>
+            <div class="mt-6 bg-white/10 rounded-full h-3 w-full"><div class="bg-[#ff7a00] h-3 rounded-full w-2/3"></div></div>
+            <div class="flex justify-between mt-4 text-sm"><span>Principal: ₹25L</span><span>Interest: ₹18.2L</span></div>
+            <div class="mt-6 border-t border-white/20 pt-4"><span class="text-3xl font-black">~ ₹21,800/mo</span><span class="ml-2 text-sm"> (₹200/day approx)</span></div>
+            <button class="mt-5 w-full bg-[#ff7a00] hover:bg-orange-600 py-3 rounded-xl font-bold transition">Check Eligibility <i class="fas fa-calculator ml-2"></i></button>
+          </div>
+          <div class="space-y-5">
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-gray-50"><i class="fas fa-rupee-sign text-2xl text-[#ff7a00] mt-1"></i><div><h4 class="font-bold">Down payment as low as 10%</h4><p class="text-gray-500">Flexible plans for govt employees & business owners</p></div></div>
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-gray-50"><i class="fas fa-hand-holding-usd text-2xl text-[#ff7a00] mt-1"></i><div><h4 class="font-bold">Subvention Scheme Available</h4><p class="text-gray-500">Pay 10% now, possession par EMI start</p></div></div>
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-gray-50"><i class="fas fa-building text-2xl text-[#ff7a00] mt-1"></i><div><h4 class="font-bold">PMAY Subsidy upto ₹2.67 Lakh</h4><p class="text-gray-500">Eligible families get direct benefit</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Mission -->
+    <section class="py-16 bg-[#f8fafc]">
+      <div class="container mx-auto px-5 flex flex-col lg:flex-row gap-12 items-center">
+        <div class="flex-1"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&auto=format" alt="dream home" class="rounded-2xl shadow-xl w-full"></div>
+        <div class="flex-1"><span class="text-[#ff7a00] font-semibold tracking-wide">OUR MISSION</span><h2 class="text-3xl font-extrabold text-[#0b1f3a] mt-2">Building Legacies in Madhya Pradesh</h2><p class="text-gray-600 mt-4 leading-relaxed">VIP MAMA HOUSE ने 15+ वर्षों में 100 से अधिक परिवारों को गुणवत्तापूर्ण आवास दिया है। हमारा उद्देश्य हर मध्यप्रदेशी को किफायती, RERA-approval और ट्रांसपेरेंट होमिंग अनुभव प्रदान करना है। <span class="font-semibold">"विश्वास की नई ऊंचाई"</span></p><button class="mt-6 btn-primary px-6 py-3 rounded-full text-white font-semibold">Know More <i class="fas fa-long-arrow-alt-right ml-2"></i></button></div>
+      </div>
+    </section>
+
+    <!-- Social Proof / Testimonials -->
+    <section id="testimonials" class="py-16 bg-white">
+      <div class="container mx-auto px-5 text-center"><h2 class="text-3xl font-black text-[#0b1f3a]">हमारे खुश ग्राहक</h2><p class="text-gray-500 mb-12">Real reviews from our proud homeowners</p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-gray-50 p-6 rounded-2xl shadow-sm"><i class="fas fa-quote-left text-3xl text-[#ff7a00] opacity-40"></i><p class="mt-3 italic">"विश्वासनीय बिल्डर और पारदर्शी प्रक्रिया। हर पैसा वसूल, बिना झंझट के रजिस्ट्रेशन।"</p><div class="flex items-center gap-3 mt-4"><div class="w-10 h-10 bg-[#ff7a00] rounded-full flex items-center justify-center text-white font-bold">RK</div><div><h4 class="font-bold">– Rakesh K. (Indore)</h4><div class="flex text-[#ff7a00] text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+          <div class="bg-gray-50 p-6 rounded-2xl shadow-sm"><i class="fas fa-quote-left text-3xl text-[#ff7a00] opacity-40"></i><p class="mt-3 italic">"मामा हाउस ने हमारा सपना सच कर दिखाया। EMI का टेंशन नहीं, ₹200/day plan बहुत अच्छा है।"</p><div class="flex items-center gap-3 mt-4"><div class="w-10 h-10 bg-[#ff7a00] rounded-full flex items-center justify-center text-white font-bold">SP</div><div><h4 class="font-bold">– Sunita P. (Bhopal)</h4><div class="flex text-[#ff7a00] text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div></div></div>
+          <div class="bg-gray-50 p-6 rounded-2xl shadow-sm"><i class="fas fa-quote-left text-3xl text-[#ff7a00] opacity-40"></i><p class="mt-3 italic">"जबलपुर में सबसे अच्छी डील दी, पेपर work बहुत साफ। No brokerage वादा सही निभाया।"</p><div class="flex items-center gap-3 mt-4"><div class="w-10 h-10 bg-[#ff7a00] rounded-full flex items-center justify-center text-white font-bold">AJ</div><div><h4 class="font-bold">– Anuj M. (Jabalpur)</h4><div class="flex text-[#ff7a00] text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Government Schemes (PMAY) -->
+    <section class="py-12 bg-gradient-to-r from-[#0b1f3a] to-[#13294b] text-white">
+      <div class="container mx-auto px-5 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-6"><div><i class="fas fa-file-invoice-dollar text-4xl text-[#ff7a00] mb-2 inline-block"></i><h3 class="text-2xl font-bold">Pradhan Mantri Awas Yojana (PMAY)</h3><p class="max-w-xl">सरकारी सब्सिडी का लाभ उठाएं। VIP MAMA HOUSE आपको PMAY पात्रता और पूरी सहायता प्रदान करता है। अधिकतम ₹2.67 लाख तक की छूट।</p></div><button class="bg-white text-[#0b1f3a] px-6 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition">Check PMAY Eligibility →</button></div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="py-16 bg-white">
+      <div class="container mx-auto px-5 max-w-3xl"><h2 class="text-3xl font-black text-center text-[#0b1f3a] mb-8">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div class="faq-item border border-gray-200 rounded-xl overflow-hidden"><div class="faq-question flex justify-between items-center p-5 bg-gray-50 font-semibold text-[#0b1f3a]"><span>🔹 क्या VIP MAMA HOUSE RERA registered है?</span><i class="fas fa-chevron-down text-[#ff7a00] transition-transform"></i></div><div class="faq-answer px-5 pb-5 text-gray-600">हाँ, हमारी सभी परियोजनाएँ RERA approved हैं। RERA No: P-2024-MP-045. पूर्ण पारदर्शिता।</div></div>
+          <div class="faq-item border border-gray-200 rounded-xl overflow-hidden"><div class="faq-question flex justify-between items-center p-5 bg-gray-50 font-semibold text-[#0b1f3a]"><span>🔹 क्या ₹200/day EMI सच में संभव है?</span><i class="fas fa-chevron-down text-[#ff7a00] transition-transform"></i></div><div class="faq-answer px-5 pb-5 text-gray-600">जी हाँ, हमारे विशेष होम लोन पार्टनर्स के साथ extended tenure और low down payment योजना। विवरण के लिए सलाहकार से बात करें।</div></div>
+          <div class="faq-item border border-gray-200 rounded-xl overflow-hidden"><div class="faq-question flex justify-between items-center p-5 bg-gray-50 font-semibold text-[#0b1f3a]"><span>🔹 पजेशन कब मिलेगा? क्या डिले होने पर कोई पेनाल्टी है?</span><i class="fas fa-chevron-down text-[#ff7a00] transition-transform"></i></div><div class="faq-answer px-5 pb-5 text-gray-600">हमारी अधिकतर परियोजनाएँ Ready to Move या 2025 तक डिलीवरी। RERA नियमों के तहत किसी भी देरी पर ब्याज सहित मुआवजा दिया जाता है।</div></div>
+          <div class="faq-item border border-gray-200 rounded-xl overflow-hidden"><div class="faq-question flex justify-between items-center p-5 bg-gray-50 font-semibold text-[#0b1f3a]"><span>🔹 क्या गैर-MP नागरिक खरीद सकते हैं?</span><i class="fas fa-chevron-down text-[#ff7a00] transition-transform"></i></div><div class="faq-answer px-5 pb-5 text-gray-600">बिल्कुल, सभी भारतीय नागरिक बिना किसी प्रतिबंध के हमारे प्रोजेक्ट में निवेश कर सकते हैं।</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-[#0b1f3a] text-gray-300 pt-12 pb-8">
+    <div class="container mx-auto px-5 grid grid-cols-1 md:grid-cols-4 gap-8"><div><h4 class="text-white text-xl font-bold mb-4">VIP MAMA HOUSE</h4><p>Building affordable dreams across 230 constituencies of Madhya Pradesh.</p><div class="flex gap-4 mt-4"><i class="fab fa-facebook text-2xl hover:text-[#ff7a00]"></i><i class="fab fa-instagram text-2xl hover:text-[#ff7a00]"></i><i class="fab fa-youtube text-2xl hover:text-[#ff7a00]"></i></div></div><div><h5 class="text-white font-semibold mb-3">Quick Links</h5><ul class="space-y-2"><li><a href="#projects" class="hover:text-[#ff7a00]">Projects</a></li><li><a href="#pricing" class="hover:text-[#ff7a00]">Pricing</a></li><li><a href="#testimonials" class="hover:text-[#ff7a00]">Reviews</a></li><li><a href="#" class="hover:text-[#ff7a00]">Privacy Policy</a></li></ul></div><div><h5 class="text-white font-semibold mb-3">Contact Info</h5><p><i class="fas fa-map-marker-alt text-[#ff7a00] mr-2"></i> 09, Maharana Pratap Nagar, Bhopal, MP - 462011</p><p class="mt-2"><i class="fas fa-phone-alt text-[#ff7a00] mr-2"></i> +91 8823083724</p><p><i class="fas fa-envelope text-[#ff7a00] mr-2"></i> hello@vipmamahouse.com</p></div><div><h5 class="text-white font-semibold mb-3">Download Brochure</h5><button class="bg-[#ff7a00] px-5 py-2 rounded-full text-white w-full">e-Brochure PDF</button><p class="text-xs mt-4">* T&C apply. RERA Reg. MP</p></div></div>
+    <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm">© 2025 VIP MAMA HOUSE - सस्ते आवास मध्यप्रदेश | All Rights Reserved</div>
+  </footer>
+
+  <!-- Sticky Bottom CTA (Mobile Only) & Floating WhatsApp -->
+  <div class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 py-2 px-4 flex gap-3 z-40 md:hidden shadow-2xl">
+    <a href="tel:+919823083724" class="flex-1 bg-[#ff7a00] text-white text-center font-bold py-3 rounded-full flex items-center justify-center gap-2"><i class="fas fa-phone-alt"></i> CALL NOW</a>
+    <a href="https://wa.me/918823083724" target="_blank" class="flex-1 bg-green-600 text-white text-center font-bold py-3 rounded-full flex items-center justify-center gap-2"><i class="fab fa-whatsapp"></i> WHATSAPP</a>
+  </div>
+  <a href="https://wa.me/918823083724" target="_blank" class="fixed bottom-24 right-4 bg-green-500 text-white p-4 rounded-full shadow-xl z-40 hover:scale-110 transition duration-200 md:bottom-8"><i class="fab fa-whatsapp text-2xl"></i></a>
+
+  <script>
+    // FAQ accordion logic
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const questionDiv = item.querySelector('.faq-question');
+      const answerDiv = item.querySelector('.faq-answer');
+      const icon = questionDiv.querySelector('i.fa-chevron-down');
+      questionDiv.addEventListener('click', () => {
+        const isOpen = answerDiv.classList.contains('open');
+        document.querySelectorAll('.faq-answer').forEach(ans => ans.classList.remove('open'));
+        document.querySelectorAll('.faq-question i.fa-chevron-down').forEach(ic => ic.style.transform = 'rotate(0deg)');
+       
